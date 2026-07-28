@@ -279,4 +279,78 @@
         goTo(0);
     }());
 
+    // Scroll-triggered section reveals
+    (function initScrollReveal() {
+        var cards = document.querySelectorAll('main .card.two-col');
+        cards.forEach(function (card) {
+            card.classList.add('reveal-group');
+            Array.from(card.children).forEach(function (col) {
+                col.classList.add('reveal-child');
+            });
+        });
+
+        var featureGrid = document.querySelector('.more-features-grid');
+        if (featureGrid) {
+            featureGrid.classList.add('reveal-group');
+            featureGrid.querySelectorAll('.feature-item').forEach(function (item) {
+                item.classList.add('reveal-child');
+            });
+        }
+
+        var pricingGrid = document.querySelector('.pricing-grid');
+        if (pricingGrid) {
+            pricingGrid.classList.add('reveal-group');
+            pricingGrid.querySelectorAll('.pricing-card').forEach(function (card) {
+                card.classList.add('reveal-child');
+            });
+        }
+
+        var revealSelectors = [
+            '.more-features-title',
+            '.more-features-subtitle',
+            '.dark-band',
+            '.pricing-title',
+            '.pricing-subtitle',
+            '.faq-title',
+            '.faq-item',
+            '.final',
+            '.footer-brand',
+            '.footer-nav',
+            '.footer-contact',
+            '.footer-bottom'
+        ];
+
+        revealSelectors.forEach(function (selector) {
+            document.querySelectorAll(selector).forEach(function (el) {
+                el.classList.add('reveal');
+            });
+        });
+
+        var targets = document.querySelectorAll('.reveal, .reveal-group');
+        if (!targets.length) return;
+
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+            targets.forEach(function (el) {
+                el.classList.add('is-visible');
+            });
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -48px 0px'
+        });
+
+        targets.forEach(function (el) {
+            observer.observe(el);
+        });
+    }());
+
 })();
